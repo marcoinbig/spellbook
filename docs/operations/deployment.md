@@ -1,10 +1,11 @@
 # Deployment
 
 - Status: Canonical
-- Last Reviewed: 2026-11-28
+- Last Reviewed: 2026-12-08
 - Source of Truth: repo config
 - Update Triggers:
-  - Three-file Compose selection, isolated projects, root configuration and standalone defaults.
+  - Three-file Compose selection, isolated projects, root configuration and standalone defaults,
+    including host-IP and port binding.
   - Compose services, independent images, startup commands and graceful shutdown.
   - Stable server ingress, Development tunnels, loopback ports and origin builds.
   - Database migration ownership, retained data, recovery and operator commands.
@@ -70,11 +71,12 @@ podman-compose -f compose.yml up --build -d
 ```
 
 Open `http://localhost:3000` and register a normal account. Only frontend publishes a host port,
-bound to `127.0.0.1`. API shares frontend's network namespace and binds to loopback; PostgreSQL and
-workers publish no ports. PostgreSQL uses trust authentication inside the private application
-network. Scan frames pass through API and worker memory only. No Newt or storage service or Demo
-account is required. Startup runs migrations without Demo seeding. The database starts empty; the
-opt-in Catalog worker imports public data separately:
+bound to `LOCAL_HOST_IP`, which defaults to `127.0.0.1`; set it in the environment or `.env` to
+choose another host interface. API shares frontend's network namespace and binds to loopback;
+PostgreSQL and workers publish no ports. PostgreSQL uses trust authentication inside the private
+application network. Scan frames pass through API and worker memory only. No Newt or storage service
+or Demo account is required. Startup runs migrations without Demo seeding. The database starts
+empty; the opt-in Catalog worker imports public data separately:
 
 ```sh
 podman-compose -f compose.yml --profile catalog run --rm worker
@@ -551,6 +553,7 @@ hosted Development origin.
 | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `DEV_APP_ORIGIN`                                    | Configured Development origin. The no-.env launcher sets the local origin; explicitly requested native Vite defaults to `http://localhost:5173`.          |
 | `DEV_LOCAL_PORT`                                    | Local Development frontend port, default `3000`. Set it in the shell when no root `.env` exists.                                                          |
+| `LOCAL_HOST_IP`                                     | Standalone frontend host binding, default `127.0.0.1`; set to another host interface to expose it there.                                                   |
 | `APP_ORIGIN`                                        | Public Origin compiled into web and supplied to API at runtime for Origin checks, QR URLs and secure cookies                                              |
 | `API_INTERNAL_URL`                                  | Web-only private API destination; Compose uses `http://127.0.0.1:3001`                                                                                    |
 | `API_HOST`, `API_PORT`                              | API listener, default `127.0.0.1:3001`; keep private                                                                                                      |

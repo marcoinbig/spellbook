@@ -81,7 +81,7 @@ services:
     restart: unless-stopped
   frontend:
     ports:
-      - '127.0.0.1:${LOCAL_PORT:-3000}:3000'
+      - '${LOCAL_HOST_IP:-127.0.0.1}:${LOCAL_PORT:-3000}:3000'
     build:
       context: .
       dockerfile: frontend/Dockerfile

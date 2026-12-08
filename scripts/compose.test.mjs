@@ -75,6 +75,11 @@ test('direct standalone resolves without .env, tunnel, Demo, providers or publis
 	]);
 	assert.equal(model.services.postgres.environment.POSTGRES_HOST_AUTH_METHOD, 'trust');
 	assert.deepEqual(model.services.frontend.ports, ['127.0.0.1:3000:3000']);
+	const customHost = config(
+		['-p', 'spellbook-selfhost', 'config'],
+		{ LOCAL_HOST_IP: '192.168.1.20' }
+	);
+	assert.deepEqual(customHost.services.frontend.ports, ['192.168.1.20:3000:3000']);
 	for (const [name, service] of Object.entries(model.services)) {
 		if (name !== 'frontend') assert.equal(service.ports, undefined);
 		if (name !== 'postgres') assert.equal(service.environment?.DEMO_MODE ?? 'false', 'false');
