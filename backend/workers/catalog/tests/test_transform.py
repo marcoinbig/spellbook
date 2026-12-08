@@ -309,6 +309,31 @@ class TestPrintedNames:
     def test_english_faces_do_not_add_duplicate_search_names(self):
         assert transform_card(load_fixture("dfc_card.json"))["printed_name"] == ""
 
+    def test_localized_type_line_and_text_preserve_top_level_values(self):
+        card = load_fixture("normal_card.json")
+        card.update(
+            lang="it",
+            printed_type_line="Creatura — Elfo Druido",
+            printed_text="{T}: Aggiungi {G}.",
+        )
+        doc = transform_card(card)
+        assert doc["printed_type_line"] == "Creatura — Elfo Druido"
+        assert doc["printed_text"] == "{T}: Aggiungi {G}."
+
+    def test_localized_face_type_lines_and_text_are_combined(self):
+        card = load_fixture("dfc_card.json")
+        card["card_faces"][0].update(
+            printed_type_line="Creatura — Umano",
+            printed_text="Testo della prima faccia.",
+        )
+        card["card_faces"][1].update(
+            printed_type_line="Creatura — Insetto",
+            printed_text="Testo della seconda faccia.",
+        )
+        doc = transform_card(card)
+        assert doc["printed_type_line"] == "Creatura — Umano // Creatura — Insetto"
+        assert doc["printed_text"] == "Testo della prima faccia.\n\nTesto della seconda faccia."
+
 
 class TestPrintedColors:
     def test_aang_uses_printed_face_colors(self):

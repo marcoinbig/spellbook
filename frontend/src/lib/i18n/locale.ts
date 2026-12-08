@@ -1,8 +1,8 @@
-export const locales = ['en', 'de'] as const;
+export const locales = ['en', 'de', 'it'] as const;
 export type Locale = (typeof locales)[number];
 export const LOCALE_COOKIE = 'website-language';
 export function isLocale(value: unknown): value is Locale {
-	return value === 'en' || value === 'de';
+	return value === 'en' || value === 'de' || value === 'it';
 }
 /** Respect preference weights, ignore invalid ranges and explicitly excluded languages. */
 export function negotiateLocale(cookie: unknown, acceptLanguage: string | null): Locale {

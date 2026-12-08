@@ -191,7 +191,7 @@ export default function SettingsScreen() {
 				<Copy kind="muted">{t('language')}</Copy>
 				<SegmentedControl
 					label={t('language')}
-					options={(['en', 'de'] as const).map((value) => ({ value, label: t(value) }))}
+					options={(['en', 'de', 'it'] as const).map((value) => ({ value, label: t(value) }))}
 					selected={preferences.language}
 					onSelect={(language) => void save({ language })}
 				/>

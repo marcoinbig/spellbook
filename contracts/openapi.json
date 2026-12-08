@@ -10546,6 +10546,12 @@
 					"printed_name": {
 						"type": "string"
 					},
+					"printed_type_line": {
+						"type": "string"
+					},
+					"printed_text": {
+						"type": "string"
+					},
 					"normalized_name": {
 						"type": "string"
 					},

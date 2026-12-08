@@ -1,7 +1,7 @@
 # Catalog
 
 - Status: Canonical
-- Last Reviewed: 2026-12-04
+- Last Reviewed: 2026-12-08
 - Source of Truth: code, reviewed versioned Demo publication and accepted continuous Lazy
   requirements
 - Update Triggers:
@@ -12,6 +12,7 @@
   - Browser and native Language, Color/Identity, Colorless, NOT and exact AND filter semantics
   - Browser anchor ranges, cache bounds, dialogs and selected versus implemented read limits
   - Printing selection, import resolution and Inventory set-name lookup
+  - Localized printing names, type lines and rules text
   - Versioned English Demo bundles, starter preservation, samples and display assets
 - Related Docs:
   - [Domain glossary](../../GLOSSARY.md)
@@ -49,12 +50,15 @@ snapshot rolls back the transaction and preserves the last published catalog.
 
 The repository does not contain the complete multilingual Scryfall Catalog. It includes a versioned
 English Demo bundle; the Worker downloads its configured bulk snapshot at runtime. By default, that
-source is `all_cards`. Each catalog document stores card metadata and Scryfall image URLs.
+source is `all_cards`. Each catalog document stores card metadata and Scryfall image URLs. Localized
+printings retain their printed name, type line and rules text separately from canonical English
+fields.
 `image_uri_art_crop` preserves the supplied top-level or front-face `art_crop` URL for Commander
 previews, with an empty string when absent. Existing generations and the versioned Demo bundle lack
-this field. The Worker transform schema version is 6. The current-generation skip requires that
-exact version as well as matching source, source timestamp and paired Price publication, so version
-5 generations rebuild even when the provider timestamp is unchanged. Root must reimport the
+the art-crop and localized-text fields. The Worker transform schema version is 7. The
+current-generation skip requires that exact version as well as matching source, source timestamp
+and paired Price publication, so earlier generations rebuild even when the provider timestamp is
+unchanged. Root must reimport the
 configured `all_cards` source through the updated Worker for the hosted Demo, preserving its
 multilingual Catalog and private edits. The English fallback bundle remains a separate bootstrap
 source at transform version 5; it must not replace an active `all_cards` publication. Regenerating

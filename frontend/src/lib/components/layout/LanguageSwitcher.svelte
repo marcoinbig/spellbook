@@ -53,7 +53,7 @@
 		aria-label={language.t('language.choose')}
 		title={language.t('language.choose')}
 	>
-		<span aria-hidden="true">{language.locale === 'de' ? '🇩🇪' : '🇬🇧'}</span>
+		<span aria-hidden="true">{language.locale === 'de' ? '🇩🇪' : language.locale === 'it' ? '🇮🇹' : '🇬🇧'}</span>
 	</summary>
 	<form
 		method="POST"
@@ -85,6 +85,16 @@
 			disabled={busy}
 		>
 			🇬🇧 English
+		</button>
+		<button
+			type="submit"
+			name="locale"
+			value="it"
+			lang="it"
+			aria-current={language.locale === 'it' ? 'true' : undefined}
+			disabled={busy}
+		>
+			🇮🇹 Italiano
 		</button>
 		{#if failed}<p role="alert">{language.t('language.failed')}</p>{/if}
 	</form>

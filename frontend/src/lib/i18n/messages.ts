@@ -1,5 +1,6 @@
 import en from './en.json';
 import de from './de.json';
+import it from './it.json';
 import type { Locale } from './locale.ts';
 export type MessageKey = keyof typeof en;
 // JSON imports widen values to string; the generated parameter contract preserves literal names.
@@ -7,7 +8,7 @@ import type { MessageParameters } from './parameters.ts';
 export type MessageValues<K extends MessageKey> = K extends keyof MessageParameters
 	? MessageParameters[K]
 	: Record<string, never>;
-const dictionaries: Record<Locale, Record<MessageKey, string>> = { en, de };
+const dictionaries: Record<Locale, Record<MessageKey, string>> = { en, de, it };
 const placeholders = (message: string) =>
 	[...message.matchAll(/\{(\w+)\}/g)]
 		.map((match) => match[1])
@@ -16,8 +17,13 @@ const placeholders = (message: string) =>
 export function validateDictionaries(): void {
 	if (Object.keys(en).sort().join() !== Object.keys(de).sort().join())
 		throw new Error('Translation keys differ');
+	if (Object.keys(en).sort().join() !== Object.keys(it).sort().join())
+		throw new Error('Translation keys differ');
 	for (const key of Object.keys(en) as MessageKey[]) {
-		if (!en[key] || !de[key] || placeholders(en[key]) !== placeholders(de[key]))
+		if (!en[key] || !de[key] || !it[key] ||
+			placeholders(en[key]) !== placeholders(de[key]) ||
+			placeholders(en[key]) !== placeholders(it[key])
+		)
 			throw new Error(`Invalid translation: ${key}`);
 	}
 }

@@ -81,6 +81,18 @@ def transform_card(raw: dict, token_index: dict[str, dict] | None = None) -> dic
             for face in raw.get("card_faces") or []
             if face.get("printed_name")
         ),
+        "printed_type_line": raw.get("printed_type_line")
+        or " // ".join(
+            face["printed_type_line"]
+            for face in raw.get("card_faces") or []
+            if face.get("printed_type_line")
+        ),
+        "printed_text": raw.get("printed_text")
+        or "\n\n".join(
+            face["printed_text"]
+            for face in raw.get("card_faces") or []
+            if face.get("printed_text")
+        ),
         "normalized_name": normalize_card_name(raw.get("name", "")),
         "lang": raw.get("lang", "en"),
         "released_at": raw.get("released_at", ""),

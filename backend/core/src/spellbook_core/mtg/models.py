@@ -9,6 +9,8 @@ class CardDocument(TypedDict):
     oracle_id: str
     name: str
     printed_name: NotRequired[str]
+    printed_type_line: NotRequired[str]
+    printed_text: NotRequired[str]
     normalized_name: NotRequired[str]
     lang: str
     released_at: str

@@ -1,11 +1,11 @@
 # Worker
 
 - Status: Canonical
-- Last Reviewed: 2026-11-26
+- Last Reviewed: 2026-12-08
 - Source of Truth: code
 - Update Triggers:
   - Reference deck ingestion, DeckSource providers, caching and rate limiting
-  - art crop transform version 6
+  - localized printing text and art crop transform version 7
   - managed Category removal
   - complete face-color projection and explicit color evidence validation
   - Python default runtime activation
@@ -75,9 +75,10 @@ identities, and snapshots without indexable documents fail publication. The acti
 available when publication fails.
 
 [`transform.py`](../../backend/workers/catalog/src/worker/transform.py) owns card document
-transformation. Printed colors use an explicit top-level array or the union of complete per-face
-arrays; missing and invalid evidence fail the import. The transform version changes when this
-projection changes so an unchanged bulk export is rebuilt.
+transformation. Localized printed names, type lines and rules text are retained separately from
+canonical English fields. Printed colors use an explicit top-level array or the union of complete
+per-face arrays; missing and invalid evidence fail the import. The transform version changes when
+this projection changes so an unchanged bulk export is rebuilt.
 [`catalog.py`](../../backend/workers/catalog/src/worker/catalog.py) adds indexed search fields,
 including printed face text. The [catalog architecture](./catalog.md) owns generation publication,
 reader consistency, grouping, and search behavior.

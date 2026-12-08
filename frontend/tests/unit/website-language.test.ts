@@ -102,8 +102,9 @@ it('supports an enhanced cookie-only update without navigating or submitting pag
 });
 
 import { createLanguage } from '../../src/lib/i18n/context.ts';
+import type { Locale } from '../../src/lib/i18n/locale.ts';
 it('updates the selected translation through the existing language context', () => {
-	let locale: 'en' | 'de' = 'en';
+	let locale: Locale = 'en';
 	const language = createLanguage(
 		() => locale,
 		(value) => {
@@ -112,4 +113,6 @@ it('updates the selected translation through the existing language context', () 
 	);
 	language.select('de');
 	expect(language.t('ui.Sign.in')).toBe('Anmelden');
+	language.select('it');
+	expect(language.t('ui.Sign.in')).toBe('Accedi');
 });

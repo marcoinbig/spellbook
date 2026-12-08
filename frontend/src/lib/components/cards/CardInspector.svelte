@@ -12,6 +12,7 @@
 	import RarityBadge from './RarityBadge.svelte';
 	import CardQuickAdd from './CardQuickAdd.svelte';
 	import { cachedCardImage, cardImageSrc } from '#lib/cards/card-image.ts';
+	import { printingForLanguage, printingText } from '#lib/cards/printing-language.ts';
 	import { searchPrintings } from '#lib/search/catalog.ts';
 	import type { CardDocument } from '#lib/search/types.ts';
 	import { getManaFontClass } from '#lib/utils/manaCostParser.ts';
@@ -132,7 +133,14 @@
 	function selectPrinting(printing: CardDocument) {
 		if (pending) return;
 		selectedPrinting = printing;
+		selectedLang = printing.lang;
 		allPrintingsView = false;
+	}
+
+	function selectLanguage(lang: string) {
+		if (pending) return;
+		selectedLang = lang;
+		selectedPrinting = printingForLanguage(printings, activeCard, lang);
 	}
 
 	interface OracleSegment {
@@ -162,7 +170,10 @@
 		return segments;
 	}
 
-	let oracleLines = $derived(activeCard.oracle_text ? activeCard.oracle_text.split('\n') : []);
+	let displayedPrinting = $derived(printingText(activeCard));
+	let oracleLines = $derived(
+		displayedPrinting.rulesText ? displayedPrinting.rulesText.split('\n') : []
+	);
 
 	let hasPowerToughness = $derived(activeCard.power != null && activeCard.toughness != null);
 </script>
@@ -171,7 +182,7 @@
 <div class="shrink-0 px-4 pt-4 sm:px-5" style="border-bottom: 1px solid var(--color-border);">
 	<div class="flex items-start justify-between gap-2 pr-10">
 		<h2 class="min-w-0 break-words font-display text-base font-semibold text-text-primary">
-			{activeCard.name}
+			{displayedPrinting.name}
 		</h2>
 		{#if activeCard.mana_cost}
 			<ManaCost cost={activeCard.mana_cost} class="shrink-0 flex-wrap justify-end" />
@@ -214,7 +225,7 @@
 			<img
 				src={cardImageSrc(activeImageUrl)}
 				{@attach cachedCardImage(activeImageUrl)}
-				alt={activeCard.name}
+				alt={displayedPrinting.name}
 				class="inspector-art"
 				style="aspect-ratio: 488 / 680;"
 			/>
@@ -275,7 +286,7 @@
 							{#each availableLanguages as lang (lang)}
 								<button
 									disabled={pending}
-									onclick={() => (selectedLang = lang)}
+									onclick={() => selectLanguage(lang)}
 									class="min-h-11 min-w-11 cursor-pointer rounded px-2 py-1 text-sm leading-none transition-all duration-150"
 									style="
 													background-color: {selectedLang === lang ? 'var(--color-mist)' : 'transparent'};
@@ -412,7 +423,7 @@
 						{#each availableLanguages as lang (lang)}
 							<button
 								disabled={pending}
-								onclick={() => (selectedLang = lang)}
+								onclick={() => selectLanguage(lang)}
 								class="min-h-11 min-w-11 cursor-pointer rounded px-2 py-1 text-sm leading-none transition-all duration-150"
 								style="
 													background-color: {selectedLang === lang ? 'var(--color-mist)' : 'transparent'};
@@ -470,9 +481,9 @@
 			<!-- ==================== CARD INFO TAB ==================== -->
 
 			<!-- Type line -->
-			{#if activeCard.type_line}
+			{#if displayedPrinting.typeLine}
 				<p class="font-body text-sm italic text-text-secondary">
-					{activeCard.type_line}
+					{displayedPrinting.typeLine}
 				</p>
 			{/if}
 

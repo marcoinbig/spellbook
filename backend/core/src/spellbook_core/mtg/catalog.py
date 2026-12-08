@@ -20,6 +20,8 @@ _FIELDS = (
     "oracle_id",
     "name",
     "printed_name",
+    "printed_type_line",
+    "printed_text",
     "normalized_name",
     "lang",
     "released_at",

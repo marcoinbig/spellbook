@@ -79,8 +79,19 @@ def test_short_unicode_query_disables_latin_fuzzy_matching() -> None:
 
 
 def test_printing_projection_preserves_absence_and_explicit_null() -> None:
-    result = printing_dto({"id": "printing", "printed_name": None, "internal": "secret"})
-    assert dict(result) == {"id": "printing", "printed_name": None}
+    result = printing_dto(
+        {
+            "id": "printing",
+            "printed_name": None,
+            "printed_text": "Tradotto",
+            "internal": "secret",
+        }
+    )
+    assert dict(result) == {
+        "id": "printing",
+        "printed_name": None,
+        "printed_text": "Tradotto",
+    }
     assert "power" not in result
 
 

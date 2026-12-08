@@ -1,12 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-export type Language = 'en' | 'de';
+export type Language = 'en' | 'de' | 'it';
 export type Theme = 'system' | 'light' | 'dark';
 export type Preferences = { origin: string; language: Language; theme: Theme };
 
 export const defaults: Preferences = {
 	origin: '',
-	language: Intl.DateTimeFormat().resolvedOptions().locale.startsWith('de') ? 'de' : 'en',
+	language: Intl.DateTimeFormat().resolvedOptions().locale.startsWith('de') ? 'de' : Intl.DateTimeFormat().resolvedOptions().locale.startsWith('it') ? 'it' : 'en',
 	theme: 'system'
 };
 
@@ -41,7 +41,7 @@ export async function loadPreferences(): Promise<Preferences> {
 	return {
 		origin: normalizeOrigin(saved.origin ?? ''),
 		language:
-			saved.language === 'de' || saved.language === 'en' ? saved.language : defaults.language,
+			saved.language === 'de' || saved.language === 'en' || saved.language === 'it' ? saved.language : defaults.language,
 		theme: saved.theme === 'dark' || saved.theme === 'light' ? saved.theme : 'system'
 	};
 }

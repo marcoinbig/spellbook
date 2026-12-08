@@ -5,6 +5,8 @@ export interface CardDocument {
 	oracle_id: string;
 	name: string;
 	printed_name?: string;
+	printed_type_line?: string;
+	printed_text?: string;
 	normalized_name?: string;
 	lang: string;
 	released_at: string;
