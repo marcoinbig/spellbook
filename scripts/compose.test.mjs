@@ -75,11 +75,13 @@ test('direct standalone resolves without .env, tunnel, Demo, providers or publis
 	]);
 	assert.equal(model.services.postgres.environment.POSTGRES_HOST_AUTH_METHOD, 'trust');
 	assert.deepEqual(model.services.frontend.ports, ['127.0.0.1:3000:3000']);
+	assert.equal(model.services.frontend.environment.ORIGIN, 'http://localhost:3000');
 	const customHost = config(
 		['-p', 'spellbook-selfhost', 'config'],
-		{ LOCAL_HOST_IP: '192.168.1.20' }
+		{ LOCAL_HOST_IP: '192.168.1.20', LOCAL_APP_ORIGIN: 'https://spellbook.example.test' }
 	);
 	assert.deepEqual(customHost.services.frontend.ports, ['192.168.1.20:3000:3000']);
+	assert.equal(customHost.services.frontend.environment.ORIGIN, 'https://spellbook.example.test');
 	for (const [name, service] of Object.entries(model.services)) {
 		if (name !== 'frontend') assert.equal(service.ports, undefined);
 		if (name !== 'postgres') assert.equal(service.environment?.DEMO_MODE ?? 'false', 'false');
@@ -100,6 +102,7 @@ test('no-env dev preserves project/data identities and matches port with build/A
 	assert.equal(model.services.postgres.environment.POSTGRES_DB, 'spellbook_dev');
 	assert.deepEqual(Object.keys(model.volumes).sort(), ['postgres18_data', 'worker_data']);
 	assert.deepEqual(model.services.frontend.ports, ['127.0.0.1:5192:3000']);
+	assert.equal(model.services.frontend.environment.ORIGIN, 'http://localhost:5192');
 	assert.equal(
 		model.services.frontend.build.args.find((value) => value.startsWith('APP_ORIGIN=')),
 		'APP_ORIGIN=http://localhost:5192'

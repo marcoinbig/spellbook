@@ -91,6 +91,7 @@ services:
       HOST: 0.0.0.0
       PORT: 3000
       APP_ORIGIN: ${LOCAL_APP_ORIGIN:-http://localhost:3000}
+      ORIGIN: ${LOCAL_APP_ORIGIN:-http://localhost:3000}
       DEMO_MODE: 'false'
       API_INTERNAL_URL: http://127.0.0.1:3001
       ADDRESS_HEADER: ${LOCAL_ADDRESS_HEADER:-}

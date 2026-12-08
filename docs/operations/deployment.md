@@ -5,7 +5,7 @@
 - Source of Truth: repo config
 - Update Triggers:
   - Three-file Compose selection, isolated projects, root configuration and standalone defaults,
-    including host-IP and port binding.
+    including host-IP, port and public-origin binding.
   - Compose services, independent images, startup commands and graceful shutdown.
   - Stable server ingress, Development tunnels, loopback ports and origin builds.
   - Database migration ownership, retained data, recovery and operator commands.
@@ -84,8 +84,12 @@ podman-compose -f compose.yml down
 ```
 
 Stopping without `--volumes` retains data. For a different port with direct Compose, set both
-`LOCAL_PORT` and `LOCAL_APP_ORIGIN` to matching values before building. Standalone optional keys are
-listed in [`.env.example`](../../.env.example); the defaults need none of them.
+`LOCAL_PORT` and `LOCAL_APP_ORIGIN` to matching values before building. For access through a domain
+or reverse proxy, set `LOCAL_APP_ORIGIN` to the exact public origin, including its scheme and port
+when nonstandard. Compose uses it for both the build-time application origin and SvelteKit's runtime
+`ORIGIN`, which must agree with the browser origin for same-origin form checks. Rebuild after
+changing it. Standalone optional keys are listed in [`.env.example`](../../.env.example); the
+defaults need none of them.
 
 ## Demo deployment
 
@@ -556,6 +560,7 @@ hosted Development origin.
 | `LOCAL_HOST_IP`                                     | Standalone frontend host binding, default `127.0.0.1`; set to another host interface to expose it there.                                                   |
 | `APP_ORIGIN`                                        | Public Origin compiled into web and supplied to API at runtime for Origin checks, QR URLs and secure cookies                                              |
 | `API_INTERNAL_URL`                                  | Web-only private API destination; Compose uses `http://127.0.0.1:3001`                                                                                    |
+| `ORIGIN`                                            | SvelteKit request origin behind a reverse proxy; Compose maps it to `LOCAL_APP_ORIGIN`                                                                     |
 | `API_HOST`, `API_PORT`                              | API listener, default `127.0.0.1:3001`; keep private                                                                                                      |
 | `API_TRUSTED_PROXY_ADDRESSES`                       | Explicit comma-separated socket-peer IPs allowed to supply `X-Spellbook-Client-Address`; empty trusts none                                                |
 | `ADDRESS_HEADER`, `XFF_DEPTH`                       | Web ingress client-address configuration; leave the header empty until proxy trust is configured                                                          |
